@@ -87,10 +87,10 @@ class Coordinate:
         return distance
 
     def __str__(self):
-        return f"Coordinate(x: {self.x}, y: {self.y}, x: {self.z})"
+        return f"Coordinate(x: {self.x}, y: {self.y}, z: {self.z})"
 
     def __repr__(self):
-        return f"(x: {self.x}, y: {self.y}, x: {self.z})"
+        return f"(x: {self.x}, y: {self.y}, z: {self.z})"
 
 
 def part_2(filename: str) -> int:
