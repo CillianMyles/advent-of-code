@@ -1,8 +1,15 @@
-def part_1() -> int:
+from pathlib import Path
+from typing import Iterator, Tuple, List, Dict
+
+
+_directory = Path(__file__).parent
+
+
+def part_1(filename: str) -> int:
     return 0
 
 
-def part_2() -> int:
+def part_2(filename: str) -> int:
     return 0
 
 
