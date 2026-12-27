@@ -35,7 +35,21 @@ def part_1(filename: str) -> int:
 
 
 def part_2(filename: str) -> int:
-    return 0
+    ids = {}
+    for id in _read_lines(filename):
+        print(id)
+        if id not in ids:
+            ids[id] = 0
+        ids[id] = ids[id] + 1
+    print(ids)
+    sorted_ids = {k: v for k, v in sorted(ids.items(), key=lambda item: item[1])}
+    print(sorted_ids)
+    top_ids = list(sorted_ids.keys())[:3]
+    print(top_ids)
+    product = 1
+    for id in top_ids:
+        product = int(id) * product
+    return product
 
 
 def main():
