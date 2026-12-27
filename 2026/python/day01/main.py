@@ -1,3 +1,4 @@
+from math import prod
 from pathlib import Path
 from typing import Iterator, Tuple, List, Dict
 
@@ -14,42 +15,42 @@ def _read_lines(filename: str) -> Iterator[str]:
                 yield line
 
 
-def part_1(filename: str) -> int:
+def _count_id_occurances(data: Iterator[str]) -> Dict[str, int]:
     ids = {}
-    for id in _read_lines(filename):
-        print(id)
+    for id in data:
         if id not in ids:
             ids[id] = 0
         ids[id] = ids[id] + 1
-    print(ids)
+    return ids
+
+
+def _frequent_ids(
+    ids: Dict[str, int],
+    most: bool = True,
+    count: int = 3,
+) -> List[int]:
     sorted_ids = {
-        k: v for k, v in sorted(ids.items(), key=lambda item: item[1], reverse=True)
+        key: value
+        for key, value in sorted(
+            ids.items(),
+            key=lambda item: item[1],
+            reverse=most,
+        )
     }
-    print(sorted_ids)
-    top_ids = list(sorted_ids.keys())[:3]
-    print(top_ids)
-    product = 1
-    for id in top_ids:
-        product = int(id) * product
-    return product
+    frequent_ids = list(sorted_ids.keys())[:count]
+    return [int(id) for id in frequent_ids]
+
+
+def part_1(filename: str) -> int:
+    ids = _count_id_occurances(_read_lines(filename))
+    top_ids = _frequent_ids(ids, most=True)
+    return prod(top_ids)
 
 
 def part_2(filename: str) -> int:
-    ids = {}
-    for id in _read_lines(filename):
-        print(id)
-        if id not in ids:
-            ids[id] = 0
-        ids[id] = ids[id] + 1
-    print(ids)
-    sorted_ids = {k: v for k, v in sorted(ids.items(), key=lambda item: item[1])}
-    print(sorted_ids)
-    top_ids = list(sorted_ids.keys())[:3]
-    print(top_ids)
-    product = 1
-    for id in top_ids:
-        product = int(id) * product
-    return product
+    ids = _count_id_occurances(_read_lines(filename))
+    bottom_ids = _frequent_ids(ids, most=False)
+    return prod(bottom_ids)
 
 
 def main():
