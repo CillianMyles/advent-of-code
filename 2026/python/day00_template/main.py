@@ -14,10 +14,14 @@ def part_2(filename: str) -> int:
 
 
 def main():
-    p1 = part_1()
-    print(f"Part 1: {p1}")
-    p2 = part_2()
-    print(f"Part 2: {p2}")
+    sample_1 = part_1("sample.input")
+    print(f"Part 1 - Sample: {sample_1}")
+    puzzle_1 = part_1("puzzle.input")
+    print(f"Part 1 - Puzzle: {puzzle_1}")
+    sample_2 = part_2("sample.input")
+    print(f"Part 2 - Sample: {sample_2}")
+    puzzle_2 = part_2("puzzle.input")
+    print(f"Part 2 - Puzzle: {puzzle_2}")
 
 
 if __name__ == "__main__":
