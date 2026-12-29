@@ -42,13 +42,15 @@ def _frequent_ids(
 
 
 def part_1(filename: str) -> int:
-    ids = _count_id_occurances(_read_lines(filename))
+    lines = _read_lines(filename)
+    ids = _count_id_occurances(lines)
     top_ids = _frequent_ids(ids, most=True)
     return prod(top_ids)
 
 
 def part_2(filename: str) -> int:
-    ids = _count_id_occurances(_read_lines(filename))
+    lines = _read_lines(filename)
+    ids = _count_id_occurances(lines)
     bottom_ids = _frequent_ids(ids, most=False)
     return prod(bottom_ids)
 
