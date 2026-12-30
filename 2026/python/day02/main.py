@@ -10,19 +10,20 @@ _PATTERN = "roygbv"
 
 def _read_program(filename: str) -> str:
     program = ""
+
     path = _directory / filename
     with path.open("r", encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if line:
                 program += line
+
     return program
 
 
 def _value_at_index(index: int, start: int = 0):
-    normalized = index % len(_PATTERN) + start
-    value = _PATTERN[normalized]
-    return value
+    normalized_index = index % len(_PATTERN) + start
+    return _PATTERN[normalized_index]
 
 
 def part_1(filename: str) -> int:
