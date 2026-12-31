@@ -31,10 +31,28 @@ def test_part_1_puzzle_input():
     assert result == 3798
 
 
-def test_part_2_sample_input():
-    input = "sample.input"
-    result = part_2(input)
-    assert result == -1
+def test_part_1_sample_input_1():
+    input = "p2s1.input"
+    result = part_1(input)
+    assert result == 32
+
+
+def test_part_1_sample_input_2():
+    input = "p2s2.input"
+    result = part_1(input)
+    assert result == 33
+
+
+def test_part_1_sample_input_3():
+    input = "p2s3.input"
+    result = part_1(input)
+    assert result == 55
+
+
+def test_part_1_sample_input_4():
+    input = "p2s4.input"
+    result = part_1(input)
+    assert result == 103
 
 
 def test_part_2_puzzle_input():

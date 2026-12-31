@@ -43,7 +43,7 @@ def part_1(filename: str) -> int:
     return _mesure_distance(program, distance)
 
 
-def _rearrange_program(program: str) -> str:
+def _maximize_program_distance(program: str) -> str:
     # todo ...
     return program
 
@@ -52,7 +52,7 @@ def part_2(filename: str) -> int:
     start = 0
     distance = start + 1
     program = _read_program(filename)
-    program = _rearrange_program(program)
+    program = _maximize_program_distance(program)
     return _mesure_distance(program, distance)
 
 
