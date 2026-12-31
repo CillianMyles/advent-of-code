@@ -45,13 +45,13 @@ def part_2(filename: str) -> int:
 
 
 def main():
-    p1s1 = part_1("sample1.input")
+    p1s1 = part_1("p1s1.input")
     print(f"Part 1 - Sample 1: {p1s1}")
-    p1s2 = part_1("sample1.input")
+    p1s2 = part_1("p1s2.input")
     print(f"Part 1 - Sample 2: {p1s2}")
-    p1s3 = part_1("sample1.input")
+    p1s3 = part_1("p1s3.input")
     print(f"Part 1 - Sample 3: {p1s3}")
-    p1s4 = part_1("sample1.input")
+    p1s4 = part_1("p1s4.input")
     print(f"Part 1 - Sample 4: {p1s4}")
     p1p1 = part_1("puzzle.input")
     print(f"Part 1 - Puzzle: {p1p1}")

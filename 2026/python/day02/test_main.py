@@ -2,25 +2,25 @@ from main import part_1, part_2
 
 
 def test_part_1_sample_input_1():
-    input = "sample1.input"
+    input = "p1s1.input"
     result = part_1(input)
     assert result == 16
 
 
 def test_part_1_sample_input_2():
-    input = "sample2.input"
+    input = "p1s2.input"
     result = part_1(input)
     assert result == 11
 
 
 def test_part_1_sample_input_3():
-    input = "sample3.input"
+    input = "p1s3.input"
     result = part_1(input)
     assert result == 30
 
 
 def test_part_1_sample_input_4():
-    input = "sample4.input"
+    input = "p1s4.input"
     result = part_1(input)
     assert result == 35
 
