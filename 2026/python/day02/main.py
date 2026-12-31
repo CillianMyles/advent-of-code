@@ -26,11 +26,7 @@ def _value_at_index(index: int, start: int = 0):
     return _PATTERN[normalized_index]
 
 
-def part_1(filename: str) -> int:
-    start = 0
-    distance = start + 1
-    program = _read_program(filename)
-
+def _mesure_distance(program: str, distance: int) -> int:
     while program:
         if program[0] == _value_at_index(distance):
             program = program[1:]
@@ -40,25 +36,37 @@ def part_1(filename: str) -> int:
     return distance
 
 
+def part_1(filename: str) -> int:
+    start = 0
+    distance = start + 1
+    program = _read_program(filename)
+    return _mesure_distance(program, distance)
+
+
 def part_2(filename: str) -> int:
     return 0
 
 
+def _separator() -> None:
+    print("=" * 22)
+
+
 def main():
-    p1s1 = part_1("p1s1.input")
-    print(f"Part 1 - Sample 1: {p1s1}")
-    p1s2 = part_1("p1s2.input")
-    print(f"Part 1 - Sample 2: {p1s2}")
-    p1s3 = part_1("p1s3.input")
-    print(f"Part 1 - Sample 3: {p1s3}")
-    p1s4 = part_1("p1s4.input")
-    print(f"Part 1 - Sample 4: {p1s4}")
-    p1p1 = part_1("puzzle.input")
-    print(f"Part 1 - Puzzle: {p1p1}")
-    # p2s1 = part_2("sample.input")
-    # print(f"Part 2 - Sample: {p2s1}")
-    # p2p1 = part_2("puzzle.input")
-    # print(f"Part 2 - Puzzle: {p2p1}")
+    _separator()
+    print(f"Part 1 - Sample 1: {part_1('p1s1.input')}")
+    print(f"Part 1 - Sample 2: {part_1('p1s2.input')}")
+    print(f"Part 1 - Sample 3: {part_1('p1s3.input')}")
+    print(f"Part 1 - Sample 4: {part_1('p1s4.input')}")
+    _separator()
+    print(f"Part 1 - Puzzle: {part_1('puzzle.input')}")
+    _separator()
+    print(f"Part 2 - Sample 1: {part_2('p2s1.input')}")
+    print(f"Part 2 - Sample 2: {part_2('p2s2.input')}")
+    print(f"Part 2 - Sample 3: {part_2('p2s3.input')}")
+    print(f"Part 2 - Sample 4: {part_2('p2s4.input')}")
+    _separator()
+    print(f"Part 2 - Puzzle: {part_2('puzzle.input')}")
+    _separator()
 
 
 if __name__ == "__main__":
