@@ -28,7 +28,7 @@ def test_part_1_sample_input_4():
 def test_part_1_puzzle_input():
     input = "puzzle.input"
     result = part_1(input)
-    assert result == -1
+    assert result == 3798
 
 
 def test_part_2_sample_input():
