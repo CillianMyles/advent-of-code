@@ -21,7 +21,7 @@ def _read_program(filename: str) -> str:
     return program
 
 
-def _value_at_index(index: int, start: int = 0):
+def _value_at_index(index: int, start: int = 0) -> str:
     normalized_index = index % len(_PATTERN) + start
     return _PATTERN[normalized_index]
 
@@ -43,15 +43,24 @@ def part_1(filename: str) -> int:
     return _mesure_distance(program, distance)
 
 
+def _rearrange_program(program: str) -> str:
+    # todo ...
+    return program
+
+
 def part_2(filename: str) -> int:
-    return 0
+    start = 0
+    distance = start + 1
+    program = _read_program(filename)
+    program = _rearrange_program(program)
+    return _mesure_distance(program, distance)
 
 
 def _separator() -> None:
     print("=" * 22)
 
 
-def main():
+def main() -> None:
     _separator()
     print(f"Part 1 - Sample 1: {part_1('p1s1.input')}")
     print(f"Part 1 - Sample 2: {part_1('p1s2.input')}")
